@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://sfx_manager01"]
+
+[ext_resource type="Script" path="res://scripts/sfx_manager.gd" id="1_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/kick.wav" id="2_kick"]
+[ext_resource type="AudioStream" path="res://assets/audio/super_kick.wav" id="3_super"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemy_punch.wav" id="4_punch"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_hurt.wav" id="5_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit_enemy.wav" id="6_hit"]
+
+[node name="SfxManager" type="Node"]
+script = ExtResource("1_sfx")
+
+[node name="KickPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_kick")
+volume_db = -4.0
+
+[node name="SuperKickPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_super")
+volume_db = -2.0
+
+[node name="EnemyPunchPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_punch")
+volume_db = -6.0
+
+[node name="PlayerHurtPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_hurt")
+volume_db = -4.0
+
+[node name="HitEnemyPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_hit")
+volume_db = -8.0

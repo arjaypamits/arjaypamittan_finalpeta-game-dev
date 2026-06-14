@@ -1,0 +1,125 @@
+[gd_scene load_steps=15 format=3 uid="uid://player_scene01"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/idle1.png" id="2_idle1"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/idle2.png" id="3_idle2"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/run1.png" id="4_run1"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/run2.png" id="5_run2"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/run3.png" id="6_run3"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/run4.png" id="7_run4"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/jump.png" id="8_jump"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/kick_windup.png" id="9_kick_windup"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/kick.png" id="10_kick"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/super_kick.png" id="11_super"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja/hit.png" id="12_hit"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_hit")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_jump")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_run1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_run2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_run3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_run4")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_kick_windup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kick")
+}],
+"loop": false,
+"name": &"strong_kick",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_kick_windup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_super")
+}],
+"loop": false,
+"name": &"super_kick",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(36, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kick"]
+size = Vector2(48, 28)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_stop_on_slope = true
+floor_max_angle = 0.785398
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -52)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -29)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="KickHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KickHitbox"]
+position = Vector2(42, -24)
+shape = SubResource("RectangleShape2D_kick")
+disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -60)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_left = 0
+limit_top = 0
+limit_right = 1440
+limit_bottom = 720
